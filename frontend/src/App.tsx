@@ -1,6 +1,7 @@
 import { useMemo, useState, type SyntheticEvent } from 'react'
 import { Link, NavLink, Route, Routes, useNavigate, useParams } from 'react-router-dom'
 import { Heart, Search, ShoppingBag, Menu, X, Star, Minus, Plus, Trash2, ArrowRight, Package, User, ShieldCheck } from 'lucide-react'
+import ChatAssistant from './assistant/ChatAssistant'
 
 export type Product = { id:number; name:string; category:string; price:number; originalPrice:number; image:string; rating:number; reviews:number; stock:number; description:string; sizes?:string[] }
 
@@ -99,6 +100,7 @@ export default function App(){
       <Route path="/admin" element={<Admin/>}/>
     </Routes>
     <Footer/>
+    <ChatAssistant products={products} addCart={addCart}/>
   </div>
 }
 
